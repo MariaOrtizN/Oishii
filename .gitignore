@@ -18,23 +18,36 @@ nbdist/
 
 # Configuración local
 config.properties
-
-# Base de datos local SQLite
-data/
-*.db
-*.db-journal
-*.db-wal
-*.db-shm
-
-# Logs generados 
-logs/
-*.log
+application-local.properties
+.env
 
 # Certificados y claves (HTTPS)
 *.jks
 *.p12
 *.pfx
 *.keystore
+*.pem
+*.key
+
+# Base de datos local SQLite / SQLCipher
+data/
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+
+# Copias de seguridad
+backups/
+*.bak
+
+# Logs generados 
+logs/
+*.log
+
+# Datos personales de la evaluación con usuarios (RGPD)
+evaluacion-usuarios/resultados/
 
 # SO
 .DS_Store
