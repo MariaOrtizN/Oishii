@@ -30,7 +30,7 @@ application-local.properties
 *.key
 
 # Base de datos local SQLite / SQLCipher
-data/
+/data/
 *.db
 *.db-journal
 *.db-wal
@@ -39,11 +39,11 @@ data/
 *.sqlite3
 
 # Copias de seguridad
-backups/
+/backups/
 *.bak
 
 # Logs generados 
-logs/
+/logs/
 *.log
 
 # Datos personales de la evaluación con usuarios (RGPD)
