@@ -1,0 +1,26 @@
+# Plantilla de configuración de Oishii
+
+# Copia este archivo como config.properties y rellena con tus credenciales reales.
+# Bajo ningún concepto subas config.properties a git (ya está en .gitignore).
+
+# Servidor y SSL
+
+server.port=8443
+server.ssl.keystore.path=certs/oishii.p12
+server.ssl.keystore.password=changeme
+
+# Base de datos (SQLite + SQLCipher)
+db.path=data/oishii.db
+db.password=changeme
+
+# Sesiones
+session.timeout.seconds=7200
+
+# API de IA
+ai.api.url=https://example.com
+ai.api.key=tu_api_key_aqui
+ai.model=nombre-modelo
+ai.timeout.seconds=5
+
+# Logs
+log.dir=logs
