@@ -17,7 +17,7 @@ db.password=changeme
 session.timeout.seconds=7200
 
 # API de IA
-ai.api.url=https://exemple.com
+ai.api.url=https://example.com
 ai.api.key=tu_api_key_aqui
 ai.model=nombre-modelo
 ai.timeout.seconds=5
