@@ -25,7 +25,7 @@ classDiagram
         -Duration limiteVerificacion
         -int maxIntentosCodigo
         -boolean iaConfigurada
-        -URI urlIa
+        -String urlIa
         -String claveIa
         -String modeloIa
         -Duration tiempoMaximoIa
@@ -36,7 +36,7 @@ classDiagram
         -secreto(String clave, String valor, List~String~ errores)$ String
         -segundos(String clave, String valor, List~String~ errores)$ Duration
         -entero(String clave, String valor, List~String~ errores)$ int
-        -direccion(String clave, String valor, List~String~ errores)$ URI
+        -direccion(String clave, String valor, List~String~ errores)$ String
         -nivel(String valor, List~String~ errores)$ String
         +getRutaBaseDatos() Path
         +getClaveBaseDatos() String
@@ -44,7 +44,7 @@ classDiagram
         +getLimiteVerificacion() Duration
         +getMaxIntentosCodigo() int
         +isIaConfigurada() boolean
-        +getUrlIa() URI
+        +getUrlIa() String
         +getClaveIa() String
         +getModeloIa() String
         +getTiempoMaximoIa() Duration
@@ -92,7 +92,7 @@ classDiagram
 | Validación al arrancar (*fail-fast*) | Es mejor que el servidor no arranque y diga qué falta, a que falle más tarde sin explicación |
 | Rechazo de los valores de ejemplo | Nadie puede arrancar el servidor con la plantilla tal cual por descuido |
 | Los valores se reciben como texto | Mensajes claros ("debe ser un número entero") en lugar de errores técnicos de Spring |
-| Tipos `Duration`, `Path` y `URI` en los *getters* | Evita confusiones al usar la configuración en el código (por ejemplo, mezclar segundos o milisegundos) |
+| Tipos `Duration` y `Path` en los *getters* | Evita confusiones al usar la configuración en el código (por ejemplo, mezclar segundos o milisegundos) |
 | Atributos `final` | La configuración no cambia mientras el servidor funciona |
 | Ocultar las claves en `toString()`con `****` | Los secretos nunca aparecen en los logs |
 | La IA es opcional | Sin clave de IA, el servidor arranca y usa el recomendador local |
