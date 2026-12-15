@@ -14,7 +14,7 @@ import org.springframework.beans.factory.annotation.Value;
 /**
  * Configuración externa del servidor de Oishii. Lee los parámetros de
  * {@code config.properties} o de variables de entorno. Los valida cuando
- * arranda y los ofrece al resto de la aplicación pero convertidos a su tipo. Si
+ * arranca y los ofrece al resto de la aplicación pero convertidos a su tipo. Si
  * faltase algún parámetro obligatorio/valor no válido el servidor no arrancará
  * y mostrará que se debe corregir.
  *
@@ -67,7 +67,7 @@ public class ConfiguracionApp {
         this.carpetaLogs = ruta("log.dir", carpetaLogs, errores);
         this.nivelLog = nivel(nivelLog, errores);
 
-        //Parámetros queu se comprueban si hay una clave real relacionada con IA
+        //Parámetros que se comprueban si hay una clave real relacionada con IA
         this.iaConfigurada = !estaVacio(claveIa) && !esValorDeEjemplo(claveIa);
         if (iaConfigurada) {
             this.urlIa = direccion("ai.api.url", urlIa, errores);
@@ -88,7 +88,7 @@ public class ConfiguracionApp {
 
         //Si existe un error el servidor no arrancará
         if (!errores.isEmpty()) {
-            throw new IllegalStateException("Configuración no válida:\n "
+            throw new IllegalStateException("Configuración no válida:\n -"
                     + String.join("\n - ", errores)
                     + "\n Revisa config.properties (o las variables de entorno) "
                     + "y vuelve a arrancar.");
@@ -264,14 +264,6 @@ public class ConfiguracionApp {
 
     public String getNivelLog() {
         return nivelLog;
-    }
-
-    public static Set<String> getVALORES_DE_EJEMPLO() {
-        return VALORES_DE_EJEMPLO;
-    }
-
-    public static Set<String> getNIVELES_LOG() {
-        return NIVELES_LOG;
     }
 
 }
