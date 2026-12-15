@@ -135,7 +135,7 @@ interfaces de Spring.
 1. **Registro:** Al llamar `registrar()` el sistema guarda la contraseña cifrada con Argon2id, genera el secreto TOTP y un código de recuperación. Devuelve `DatosRegistro` con el código QR (para vincularlo con la app de autenticación) y el código de recuperación. Por seguridad, ambos se muestran una sola vez, en ese momento.
 2. **Paso 1 – contraseña:** El método `iniciarSesion()` valida el email y la contraseña. Si son correctos, crea una sesión **pendiente** y devuelve su token.
 3. **Paso 2 – código:** Con `verificarCodigo()` se comprueba el código temporal de 6 dígitos. Si es correcto, la sesión pasa a **verificada**. Si se fallan 3 intentos o si pasan 5 minutos, la sesión pendiente se descarta y hay que volver al paso 1.
-4. **Cada petición:**  `InterceptorSesion` revisa que el token corresponde a una sesión verificada y activa, renuevao el tiempo de su última actividad. Las rutas de registro, inicio de sesión y recuperación de contraseña no se protegen.
+4. **Cada petición:**  `InterceptorSesion` revisa que el token corresponde a una sesión verificada y activa, renueva el tiempo de su última actividad. Las rutas de registro, inicio de sesión, verificación del código y recuperación de contraseña no se protegen.
 5. **Caducidad:** tras 2 horas sin actividad, la sesión deja de ser válida y hay que volver a iniciar sesión.
 
 
@@ -171,7 +171,7 @@ interfaces de Spring.
 |  Almacenamiento de sesiones en memoria | Es la opción más práctica para el prototipo: si el servidor se reinicia, es suficiente volver a iniciar sesión |
 | `AutenticacionService` en este paquete | Agrupación de toda la lógica de acceso; así todo lo relacionado con la seguridad queda junto |
 | `InterceptorSesion` (Spring MVC) en lugar de Spring Security | Protege todas las peticiones sin añadir dependencias al `pom.xml` y es más sencillo de programar. Pendiente de confirmar por el equipo (ver abajo) |
-| `ConfiguracionWeb` | Registra el interceptor en Spring y define qué rutas como registro e inicio de sesión quedan abiertas al público. |
+| `ConfiguracionWeb` | Registra el interceptor en Spring y define qué rutas quedan abiertas al público: registro, inicio de sesión, verificación de código y recuperación de contraseña. |
 |  `Usuario` en la petición | El interceptor adjunta el usuario autenticado a la request para que los controladores y servicios puedan validar permisos fácilmente. |
 | `AutenticacionException` | Mensaje claro cuando falla el acceso. Nunca indica si el error está en el email, contraseña o código, para no dar pistas |
 | Registro en los logs | Los inicios de sesión, fallos, recuperaciones y cierres se anotan en los logs, sin escribir nunca contraseñas, códigos, secretos ni tokens |
