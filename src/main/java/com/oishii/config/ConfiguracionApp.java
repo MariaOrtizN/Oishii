@@ -34,11 +34,12 @@ public class ConfiguracionApp {
     private final String modeloIa;
     private final Duration tiempoMaximoIa;
     private final Path carpetaLogs;
-    private final String nivelLogs;
+    private final String nivelLog;
 
     /**
-     * Leer los parámetros de la configuración y los valida. lanza @throws
-     * IllegalStateException si algún parametro no es válido o falta.
+     * Leer los parámetros de la configuración y los valida. lanza 
+     * 
+     * @throws IllegalStateException si algún parametro no es válido o falta.
      */
     public ConfiguracionApp(
             @Value("${db.path:}") String rutaBaseDatos,
@@ -61,10 +62,10 @@ public class ConfiguracionApp {
         this.claveBaseDatos = secreto("db.password", claveBaseDatos, errores);
         secreto("server.ssl.keystore.password", claveCertificado, errores);
         this.limiteInactividad = segundos("session.timeout.seconds", segundosInactividad, errores);
-        this.limiteVerificacion = segundos("sesion.verification.seconds", segundosVerificacion, errores);
+        this.limiteVerificacion = segundos("session.verification.seconds", segundosVerificacion, errores);
         this.maxIntentosCodigo = entero("session.max.code.attempts", intentosCodigo, errores);
         this.carpetaLogs = ruta("log.dir", carpetaLogs, errores);
-        this.nivelLogs = nivel(nivelLog, errores);
+        this.nivelLog = nivel(nivelLog, errores);
 
         //Parámetros queu se comprueban si hay una clave real relacionada con IA
         this.iaConfigurada = !estaVacio(claveIa) && !esValorDeEjemplo(claveIa);
@@ -87,16 +88,16 @@ public class ConfiguracionApp {
 
         //Si existe un error el servidor no arrancará
         if (!errores.isEmpty()) {
-            throw new IllegalStateException("Configuración no válida"
+            throw new IllegalStateException("Configuración no válida:\n "
                     + String.join("\n - ", errores)
-                    + "\nRevisa config.properties (o las variables de entorno) "
+                    + "\n Revisa config.properties (o las variables de entorno) "
                     + "y vuelve a arrancar.");
         }
 
         if (!iaConfigurada) {
-            LOG.warn("IA no configurad se utilizará el recomendador local");
+            LOG.warn("IA no configurada se utilizará el recomendador local");
         }
-        LOG.info("Configuración cargada de forma correcta");
+        LOG.info("Configuración cargada {}", this);
     }
 
     private static final Set<String> VALORES_DE_EJEMPLO
@@ -118,7 +119,7 @@ public class ConfiguracionApp {
         try {
             return Path.of(valor.trim());
         } catch (InvalidPathException e) {
-            errores.add(clave + "ruta no valida: " + valor);
+            errores.add(clave + " ruta no valida: " + valor);
             return null;
         }
     }
@@ -129,7 +130,7 @@ public class ConfiguracionApp {
             return null;
         }
         if (esValorDeEjemplo(valor)) {
-            errores.add(clave + "tiene el valor de ejemplo, cambia a clave real");
+            errores.add(clave + " tiene el valor de ejemplo, cambia a clave real");
             return null;
         }
         return valor.trim();
@@ -143,13 +144,13 @@ public class ConfiguracionApp {
         try {
             int numero = Integer.parseInt(valor.trim());
             if (numero <= 0) {
-                errores.add(clave + "debe ser > 0 " + valor);
+                errores.add(clave + " debe ser > 0 " + valor);
                 return 0;
             }
             return numero;
 
         } catch (NumberFormatException e) {
-            errores.add("La " + clave + "debe ser un número entero " + valor);
+            errores.add("La " + clave + " debe ser un número entero " + valor);
             return 0;
         }
     }
@@ -175,7 +176,7 @@ public class ConfiguracionApp {
         }
         String url = valor.trim();
         if (!url.startsWith("https://")) {
-            errores.add(clave + "debe comenzar por https://");
+            errores.add(clave + " debe comenzar por https://");
             return null;
         }
         if (url.contains("example.com")) {
@@ -197,13 +198,13 @@ public class ConfiguracionApp {
     }
 
     /**
-     * Resumen de configuración para logs. No mostart nunca las claves.
+     * Resumen de configuración para logs. No mostrar nunca las claves.
      *
      * @return texto con configuración con las claves ocultas.
      */
     @Override
     public String toString() {
-        return "ConfiguraciónApp[rutaBaseDatos=" + rutaBaseDatos
+        return "ConfiguracionApp[rutaBaseDatos=" + rutaBaseDatos
                 + ", claveBaseDatos=****"
                 + ", limiteInactividad=" + limiteInactividad
                 + ", limiteVerificacion=" + limiteVerificacion
@@ -214,7 +215,63 @@ public class ConfiguracionApp {
                 + ", modeloIa=" + modeloIa
                 + ", tiempoMaximoIa=" + tiempoMaximoIa
                 + ", carpetaLogs=" + carpetaLogs
-                + ", nivelLog=" + nivelLogs + "]";
+                + ", nivelLog=" + nivelLog + "]";
+    }
+
+    public Path getRutaBaseDatos() {
+        return rutaBaseDatos;
+    }
+
+    public String getClaveBaseDatos() {
+        return claveBaseDatos;
+    }
+
+    public Duration getLimiteInactividad() {
+        return limiteInactividad;
+    }
+
+    public Duration getLimiteVerificacion() {
+        return limiteVerificacion;
+    }
+
+    public int getMaxIntentosCodigo() {
+        return maxIntentosCodigo;
+    }
+
+    public boolean isIaConfigurada() {
+        return iaConfigurada;
+    }
+
+    public String getUrlIa() {
+        return urlIa;
+    }
+
+    public String getClaveIa() {
+        return claveIa;
+    }
+
+    public String getModeloIa() {
+        return modeloIa;
+    }
+
+    public Duration getTiempoMaximoIa() {
+        return tiempoMaximoIa;
+    }
+
+    public Path getCarpetaLogs() {
+        return carpetaLogs;
+    }
+
+    public String getNivelLog() {
+        return nivelLog;
+    }
+
+    public static Set<String> getVALORES_DE_EJEMPLO() {
+        return VALORES_DE_EJEMPLO;
+    }
+
+    public static Set<String> getNIVELES_LOG() {
+        return NIVELES_LOG;
     }
 
 }
