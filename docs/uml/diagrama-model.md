@@ -1,4 +1,4 @@
-# Diagrama de clases UML – Oishii
+# Diagrama de clases UML – Paquete `com.oishii.model`
 
 Diagrama de referencia del proyecto. 
 Los nombres de clases, atributos y métodos
@@ -11,7 +11,6 @@ de este documento son los que se usan en el código.
 triángulo = herencia · rombo negro = composición ·
 rombo blanco = agregación · flecha simple = asociación.
 
-## 1. Paquete `com.oishii.model`
 
 ```mermaid
 classDiagram
@@ -161,7 +160,7 @@ classDiagram
 
 ```
 
-### Decisiones de diseño
+## Decisiones de diseño
 
 | Decisión | ¿Por qué de esta forma?|
 |---|---|
@@ -180,18 +179,18 @@ classDiagram
 | `codigoRecuperacionHash` | Permite recuperar la contraseña con un código de un solo uso que se muestra una vez al registrarse. Se guarda con hash Argon2, como la contraseña, y se sustituye por uno nuevo cada vez que se usa |
 | Las entidades no se envían al cliente | El servidor responde con DTO (`controller.api.dto`): sin hashes ni secretos de `Usuario` y sin la referencia `RecetaIngrediente → Receta`, que crearía un bucle infinito al convertir a JSON |
 
-### Cambios en la base de datos respecto al modelo relacional (2.h)
+## Cambios en la base de datos respecto al modelo relacional
 Se mantienen las **7 tablas**, con estas columnas nuevas:
 -  Se añade `fecha_creacion` y `activo` en todas las tablas que heredan de `EntidadBase` para llevar auditoría y borrado lógico.
 -  Incorporación de columna `tipo` en `usuario` para diferenciar los roles (una sola tabla para la jerarquía).
 - Suma de `raciones`, `dificultad` y `publica` en la tabla `receta`.
+- Columna de  `codigo_recuperacion_hash` en la tabla `usuario`, para la recuperación de contraseña.
 
-### Fuera del alcance del prototipo
+## Fuera del alcance del prototipo
 - **Preferencias del usuario y macronutrientes para la IA reservado para la fase comercial**
 - **Recetarios y generación de lista de la compra para fase comercial.**
 
-## Resto de capas
-En otro apartado: repository, service, security, ai, config y controller.
+
 
 
 
