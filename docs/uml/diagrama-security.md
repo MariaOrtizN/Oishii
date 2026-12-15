@@ -18,7 +18,7 @@ classDiagram
     class PasswordHasher {
         <<final>>
         -Argon2 argon2
-        +hashear(char[] contrasena) String
+        +hashear(char[] texto) String
         +verificar(String hash, char[] texto) boolean
     }
 
@@ -178,7 +178,7 @@ interfaces de Spring.
 | Comunicación cifrada por HTTPS | Se configura en el servidor con el certificado indicado en `config.properties`, no en una clase |
 
 ## Fuera del alcance del prototipo
-- **Pérdida de dispositivo**: para fase comercial o si diera tiempo podríamos poner código de recuperación en caso de no recordar la contraseña.
+- **Pérdida de dispositivo**: el código de recuperación permite cambiar la contraseña, pero el segundo paso sigue necesitando el código de 6 dígitos. Restablecer el segundo factor queda para la fase comercial.
 
 ## Pendiente de confirmar
 - **Spring Security frente a interceptor de Spring MVC:** He propuesto el interceptor ; si preferís Spring Security ( lo que comentamos en el punto 3h), 
