@@ -29,6 +29,12 @@ application-local.properties
 *.pem
 *.key
 
+# Configuración del cliente así cada instalación tiene la suya
+cliente.properties
+
+# Certificados de desarrollo, cada miembro crea los suyos
+/certs/ 
+
 # Base de datos local SQLite / SQLCipher
 /data/
 *.db

@@ -2,6 +2,8 @@
 
 # Copia este archivo como config.properties y rellena con tus credenciales reales.
 # Bajo ningún concepto subas config.properties a git (ya está en .gitignore).
+# Las claves también se pueden dar con variables de entorno 
+# tienen prioridad sobre este archivo. Por ejemplo: db.password -> DB_PASSWORD
 
 # Servidor y SSL
 
@@ -14,7 +16,12 @@ db.path=data/oishii.db
 db.password=changeme
 
 # Sesiones
+# Inactividad máx antes de cierre de sesión - 2h-
 session.timeout.seconds=7200
+# Tiempo de 5 minutos para introducir código de 6 dígitos
+session.verification.seconds=300
+# Número de intentos permitidos para el código temporal
+session.max.code.attempts=3
 
 # API de IA
 ai.api.url=https://example.com
@@ -24,3 +31,5 @@ ai.timeout.seconds=5
 
 # Logs
 log.dir=logs
+# Niveles : TRACE, DEBUG, INFO, WARN, ERROR
+log.level=INFO
