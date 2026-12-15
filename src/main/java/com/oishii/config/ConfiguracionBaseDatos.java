@@ -29,7 +29,7 @@ public class ConfiguracionBaseDatos {
         configuracion.getClaveBaseDatos() */
         return DataSourceBuilder.create()
                 .driverClassName("org.sqlite.JDBC")
-                .url("jdbc;sqlite:" + ruta)
+                .url("jdbc:sqlite:" + ruta)
                 .build();
     }
 }

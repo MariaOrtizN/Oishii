@@ -97,7 +97,7 @@ public class ConfiguracionApp {
         if (!iaConfigurada) {
             LOG.warn("IA no configurada se utilizará el recomendador local");
         }
-        LOG.info("Configuración cargada {}", this);
+        LOG.info("Configuracion cargada: {}", this);
     }
 
     private static final Set<String> VALORES_DE_EJEMPLO
