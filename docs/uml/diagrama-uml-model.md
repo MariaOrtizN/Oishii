@@ -32,6 +32,7 @@ classDiagram
         #String email
         #String contrasenaHash
         #String secretoTotp
+        #String codigoRecuperacionHash
         +calcularNivelAcceso()* int
         +validarPermisos(String accion) boolean
         +toString() String
@@ -70,7 +71,7 @@ classDiagram
         +agregarIngrediente(Ingrediente i, double cantidad, String unidad) void
         +ajustarCantidades(int comensales) List~RecetaIngrediente~
         +esOlvidada(int dias) boolean
-        +exportar(Path destino) void
+        +exportar(OutputStream salida) void
         +toString() String
     }
 
@@ -122,14 +123,14 @@ classDiagram
     }
     class Exportable {
         <<interface>>
-        +exportar(Path destino) void
+        +exportar(OutputStream salida) void
     }
 
     class MenuSemanal {
         -Usuario usuario
         -LocalDate inicioSemana
         -List~Planificacion~ comidas
-        +exportar(Path destino) void
+        +exportar(OutputStream salida) void
     }
 
     EntidadBase <|-- Usuario
@@ -175,6 +176,9 @@ classDiagram
 | Uso de enumeraciones `Dificultad`, `TipoComida`, `TipoEtiqueta` | Asegura que los filtros de búsqueda trabajen con valores cerrados y consistentes. |
 | Interfaz `Exportable` en este paquete | La implementan clases del modelo (`Receta`, `MenuSemanal`). Si estuviera en `service`, el modelo dependería de una capa superior |
 | `MenuSemanal` | Agrupa las comidas de una semana para mostrarlas o exportarlas (exportar el menú y compartir recetas con quien no tiene la aplicación). Se construye al momento: no hereda de `EntidadBase` ni se guarda en la base de datos |
+| `exportar(OutputStream salida)` | El servidor genera el contenido y lo envía al cliente, que lo guarda donde elija el usuario. Con una ruta de archivo, se guardaría en el disco del servidor. En Java lanza `IOException` si falla la escritura |
+| `codigoRecuperacionHash` | Permite recuperar la contraseña con un código de un solo uso que se muestra una vez al registrarse. Se guarda con hash Argon2, como la contraseña, y se sustituye por uno nuevo cada vez que se usa |
+| Las entidades no se envían al cliente | El servidor responde con DTO (`controller.api.dto`): sin hashes ni secretos de `Usuario` y sin la referencia `RecetaIngrediente → Receta`, que crearía un bucle infinito al convertir a JSON |
 
 ### Cambios en la base de datos respecto al modelo relacional (2.h)
 Se mantienen las **7 tablas**, con estas columnas nuevas:
