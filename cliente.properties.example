@@ -1,0 +1,9 @@
+# Plantilla de configuracion del cliente JavaFX de Oishii
+# Copia este archivo como cliente.properties en la raiz del proyecto para trabajar en local.
+# No subas cliente.properties a Git ni incluyas nunca claves o secretos del servidor.
+
+# Direccion base HTTPS del servidor
+server.url=https://localhost:8443
+
+# Ruta al certificado publico del servidor (exportado con keytool)
+server.cert.path=certs/oishii.crt
