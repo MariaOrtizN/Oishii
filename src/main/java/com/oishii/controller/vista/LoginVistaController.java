@@ -5,11 +5,18 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
+import javafx.scene.layout.AnchorPane;
 
 /**
  * Controlador de la vista de inicio de sesión ({@code login.fxml}).
  */
 public class LoginVistaController {
+
+    @FXML
+    private AnchorPane panelRaiz;
+
+    @FXML
+    private Button botonAlternarTema;
 
     @FXML
     private TextField campoEmail;
@@ -22,6 +29,17 @@ public class LoginVistaController {
 
     @FXML
     private Button botonIniciarSesion;
+
+    @FXML
+    private void initialize() {
+        sincronizarTemaAlAbrir();
+    }
+
+    @FXML
+    private void alternarTema() {
+        boolean oscuroActivo = GestorTemaVista.alternarTema(panelRaiz);
+        actualizarTextoBotonTema(oscuroActivo);
+    }
 
     @FXML
     private void iniciarSesion() {
@@ -47,6 +65,20 @@ public class LoginVistaController {
     private void irARecuperacion() {
         ocultarMensaje();
         // Pendiente de navegación a recuperación de contraseña
+    }
+
+    private void sincronizarTemaAlAbrir() {
+        boolean oscuroActivo = GestorTemaVista.isModoOscuroActivo();
+        if (oscuroActivo) {
+            GestorTemaVista.aplicarTema(panelRaiz);
+        }
+        actualizarTextoBotonTema(oscuroActivo);
+    }
+
+    private void actualizarTextoBotonTema(boolean oscuroActivo) {
+        if (botonAlternarTema != null) {
+            botonAlternarTema.setText(oscuroActivo ? "Modo claro" : "Modo oscuro");
+        }
     }
 
     private void mostrarMensaje(String texto, String claseEstilo) {

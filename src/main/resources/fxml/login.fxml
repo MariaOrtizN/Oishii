@@ -7,10 +7,11 @@
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.VBox?>
 <?import java.net.URL?>
 
-<AnchorPane prefHeight="480.0" prefWidth="640.0"
+<AnchorPane fx:id="panelRaiz" prefHeight="480.0" prefWidth="640.0"
             xmlns="http://javafx.com/javafx/21"
             xmlns:fx="http://javafx.com/fxml/1"
             fx:controller="com.oishii.controller.vista.LoginVistaController">
@@ -29,7 +30,15 @@
                     </padding>
 
                     <children>
-                        <Label text="Oishii" styleClass="titulo-pantalla"/>
+                        <HBox alignment="CENTER_LEFT" spacing="8.0">
+                            <children>
+                                <Label text="Oishii" styleClass="titulo-pantalla"/>
+                                <Region HBox.hgrow="ALWAYS"/>
+                                <Button fx:id="botonAlternarTema" text="Modo oscuro"
+                                        styleClass="boton-secundario" onAction="#alternarTema"/>
+                            </children>
+                        </HBox>
+
                         <Label text="Inicia sesión con tu cuenta para acceder a tus recetas y menús."
                                styleClass="texto-secundario" wrapText="true"/>
 
