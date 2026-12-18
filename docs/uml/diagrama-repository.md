@@ -53,7 +53,7 @@ classDiagram
         +findByUsuarioAndFechaBetween(Usuario usuario, LocalDate desde, LocalDate hasta) List~Planificacion~
     }
 
-    JpaRepository <|-- GenericDAO
+    JpaRepository <|-- GenericDAO : ID = Long
     GenericDAO <|-- UsuarioRepository
     GenericDAO <|-- RecetaRepository
     GenericDAO <|-- IngredienteRepository
