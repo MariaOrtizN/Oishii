@@ -66,7 +66,7 @@ classDiagram
 ## Flujo de una recomendación
 
 1. El usuario escribe los ingredientes que tiene y pulsa `Recomiéndame`.
-2. `RecomendadorIAService` busca con `RecetaService` las recetas que puede ver el usuario y que tienen alguno de esos ingredientes. Esas son las candidatas.
+2. `RecomendadorIAService` busca con `RecetaService` las recetas activas que puede ver el usuario (las suyas y las públicas) y que tienen alguno de esos ingredientes. Las recetas desactivadas nunca son candidatas.
 3. Si la IA está configurada `RecomendadorIA` le envía los ingredientes y los títulos de las candidatas, y le pide que elija las que mejor encajan.
 4. Al recibir la respuesta: el servidor comprueba que todas las recetas elegidas estén entre las candidatas y descarta las demás.
 5. Si la IA no está configurada, tarda más de 5 segundos, da un error o su respuesta no sirve --> usa `RecomendadorLocal` y se anota un aviso en el log.
