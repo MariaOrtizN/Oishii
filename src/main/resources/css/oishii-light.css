@@ -1,0 +1,190 @@
+/* Base general y tipografía */
+.root {
+    -fx-base: #F8FAFC;
+    -fx-background-color: #F8FAFC;
+    -fx-font-family: "System", "Segoe UI", sans-serif;
+    -fx-font-size: 14px;
+}
+
+/* Etiquetas y títulos */
+.label {
+    -fx-text-fill: #1B4332;
+}
+
+.titulo-pantalla {
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1B4332;
+}
+
+.subtitulo {
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1F2937;
+}
+
+.texto-secundario {
+    -fx-font-size: 12px;
+    -fx-text-fill: #4B5563;
+}
+
+/* Campos de entrada, contraseña y áreas de texto */
+.text-field,
+.password-field,
+.text-area,
+.combo-box,
+.date-picker {
+    -fx-background-color: #FFFFFF;
+    -fx-text-fill: #111827;
+    -fx-prompt-text-fill: #6B7280;
+    -fx-border-color: #CBD5E1;
+    -fx-border-width: 1px;
+    -fx-border-radius: 6px;
+    -fx-background-radius: 6px;
+}
+
+.text-field,
+.password-field {
+    -fx-padding: 8px 10px;
+}
+
+.text-area .content {
+    -fx-background-color: #FFFFFF;
+    -fx-padding: 8px 10px;
+}
+
+.text-field:focused,
+.password-field:focused,
+.text-area:focused,
+.combo-box:focused,
+.date-picker:focused {
+    -fx-border-color: #1B4332;
+    -fx-border-width: 2px;
+}
+
+/* Botón principal */
+.button {
+    -fx-background-color: #1B4332;
+    -fx-text-fill: #FFFFFF;
+    -fx-font-weight: bold;
+    -fx-background-radius: 6px;
+    -fx-padding: 8px 16px;
+    -fx-cursor: hand;
+}
+
+.button:hover {
+    -fx-background-color: #2D6A4F;
+}
+
+.button:focused {
+    -fx-border-color: #F77F00;
+    -fx-border-width: 2px;
+    -fx-border-radius: 6px;
+}
+
+/* Botón secundario (acciones alternativas, volver, limpiar) */
+.boton-secundario {
+    -fx-background-color: #FFFFFF;
+    -fx-text-fill: #1B4332;
+    -fx-border-color: #1B4332;
+    -fx-border-width: 1.5px;
+    -fx-border-radius: 6px;
+    -fx-background-radius: 6px;
+    -fx-font-weight: bold;
+    -fx-padding: 8px 16px;
+    -fx-cursor: hand;
+}
+
+.boton-secundario:hover {
+    -fx-background-color: #ECFDF5;
+}
+
+/* Botón de acento (acciones destacadas como buscar, recomendar o exportar) */
+.boton-acento {
+    -fx-background-color: #F77F00;
+    -fx-text-fill: #111827;
+    -fx-font-weight: bold;
+    -fx-background-radius: 6px;
+    -fx-padding: 8px 16px;
+    -fx-cursor: hand;
+}
+
+.boton-acento:hover {
+    -fx-background-color: #E07000;
+}
+
+.boton-acento:focused {
+    -fx-border-color: #1B4332;
+    -fx-border-width: 2px;
+    -fx-border-radius: 6px;
+}
+
+/* Etiquetas / chips suaves (categorías, alérgenos o detalles) */
+.badge-suave {
+    -fx-background-color: #F4ACB7;
+    -fx-text-fill: #1F2937;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 12px;
+    -fx-padding: 3px 10px;
+}
+
+/* Tarjetas y paneles */
+.tarjeta {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #E2E8F0;
+    -fx-border-width: 1px;
+    -fx-border-radius: 8px;
+    -fx-background-radius: 8px;
+    -fx-padding: 14px;
+}
+
+/* Mensajes de estado (siempre con texto claro y borde visible) */
+.mensaje-error {
+    -fx-background-color: #FEF2F2;
+    -fx-text-fill: #991B1B;
+    -fx-border-color: #DC2626;
+    -fx-border-width: 1px 1px 1px 4px;
+    -fx-border-radius: 6px;
+    -fx-background-radius: 6px;
+    -fx-padding: 8px 12px;
+    -fx-font-weight: bold;
+}
+
+.mensaje-aviso {
+    -fx-background-color: #FFFBEB;
+    -fx-text-fill: #78350F;
+    -fx-border-color: #F77F00;
+    -fx-border-width: 1px 1px 1px 4px;
+    -fx-border-radius: 6px;
+    -fx-background-radius: 6px;
+    -fx-padding: 8px 12px;
+    -fx-font-weight: bold;
+}
+
+.mensaje-exito {
+    -fx-background-color: #ECFDF5;
+    -fx-text-fill: #065F46;
+    -fx-border-color: #1B4332;
+    -fx-border-width: 1px 1px 1px 4px;
+    -fx-border-radius: 6px;
+    -fx-background-radius: 6px;
+    -fx-padding: 8px 12px;
+    -fx-font-weight: bold;
+}
+
+/* Listas y tablas */
+.list-view,
+.table-view {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #CBD5E1;
+    -fx-border-width: 1px;
+    -fx-border-radius: 6px;
+    -fx-background-radius: 6px;
+}
+
+.list-cell:filled:selected,
+.table-row-cell:filled:selected {
+    -fx-background-color: #D8F3DC;
+    -fx-text-fill: #1B4332;
+}
