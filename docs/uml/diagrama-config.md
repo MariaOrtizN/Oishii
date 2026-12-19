@@ -2,7 +2,8 @@
 
 Configuración externa del servidor, los parámetros se leen de `config.properties` o de variables de entorno. 
 Se validan al arrancar y se ofrecen al resto de la aplicación ya convertidos a su tipo. Así se pueden cambiar sin recompilar el programa.
-La usan `GestorSesion` (ver diagrama-security.md) y `RecomendadorIAService` (paquete `ai`).
+La usan `GestorSesion` (ver diagrama-security.md) , `RecomendadorIAService` y 'ClienteIA'(paquete `ai`) .
+Incluye también `OishiiServerApp`, la clase de arranque del servidor, que está en el paquete raíz `com.oishii`.
 
 **Leyenda de visibilidad:** `+` público · `-` privado · subrayado = estático (`static`).
 
@@ -62,15 +63,17 @@ classDiagram
     }
     class GestorSesion
     class RecomendadorIAService
+    class ClienteIA
 
     OishiiServerApp ..> ConfiguracionApp : Spring la crea al arrancar
     ConfiguracionBaseDatos ..> ConfiguracionApp : lee la ruta de la BD
     ConfiguracionBaseDatos ..> DataSource : crea
     GestorSesion ..> ConfiguracionApp : lee los tiempos de sesión
-    RecomendadorIAService ..> ConfiguracionApp : lee los parámetros de IA
+    RecomendadorIAService ..> ConfiguracionApp : comprueba si hay IA
+    ClienteIA ..> ConfiguracionApp : lee los parámetros de IA
 ```
 
-`GestorSesion` está definida en  paquete `security` y `RecomendadorIAService` estará en `ai`.
+`GestorSesion` está definida en el paquete `security`, y `RecomendadorIAService` y `ClienteIA`, en `ai`.
 `DataSource` es una interfaz de Java que representa la conexión a la base de datos.
 `OishiiServerApp` está en el paquete raíz `com.oishii`, porque Spring busca las clases a partir de su paquete.
 
