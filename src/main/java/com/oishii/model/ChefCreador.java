@@ -50,4 +50,13 @@ public class ChefCreador extends Usuario {
     public boolean validarPermisos(String accion) {
         return false;
     }
+
+    /**
+     * Hace pública una receta para que la vean el resto de usuarios.
+     *
+     * @param receta receta que se publica
+     */
+    public void publicarReceta(Receta receta) {
+        receta.setPublica(true);
+    }
 }
