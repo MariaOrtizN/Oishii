@@ -174,6 +174,16 @@ public class Receta extends EntidadBase implements Exportable {
     }
 
     /**
+     * Cambia la visibilidad de la receta. Es de paquete: solo lo usa el
+     * modelo, por ejemplo {@link ChefCreador#publicarReceta(Receta)}.
+     *
+     * @param publica {@code true} para hacerla visible a otros usuarios
+     */
+    void setPublica(boolean publica) {
+        this.publica = publica;
+    }
+
+    /**
      * @return una descripción corta de la receta
      */
     @Override
