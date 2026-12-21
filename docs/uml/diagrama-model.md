@@ -6,6 +6,7 @@ de este documento son los que se usan en el código.
 
 **Leyenda de visibilidad:** 
 `+` público · `-` privado · `#` protegido · `*` método abstracto.
+Los constructores, getters y setters no se dibujan, salvo los que tienen visibilidad especial.
 
 **Leyenda de relaciones:** 
 triángulo = herencia · rombo negro = composición ·
@@ -72,9 +73,11 @@ classDiagram
         +esOlvidada(int dias) boolean
         +exportar(OutputStream salida) void
         +toString() String
+        ~setPublica(boolean publica) void
     }
 
     class RecetaIngrediente {
+        -Long id
         -Receta receta
         -Ingrediente ingrediente
         -double cantidad
@@ -178,6 +181,10 @@ classDiagram
 | `exportar(OutputStream salida)` | El servidor genera el contenido y lo envía al cliente, que lo guarda donde elija el usuario. Con una ruta de archivo, se guardaría en el disco del servidor. En Java lanza `IOException` si falla la escritura |
 | `codigoRecuperacionHash` | Permite recuperar la contraseña con un código de un solo uso que se muestra una vez al registrarse. Se guarda con hash Argon2, como la contraseña, y se sustituye por uno nuevo cada vez que se usa |
 | Las entidades no se envían al cliente | El servidor responde con DTO (`controller.api.dto`): sin hashes ni secretos de `Usuario` y sin la referencia `RecetaIngrediente → Receta`, que crearía un bucle infinito al convertir a JSON |
+| `RecetaIngrediente` con id propio| JPA necesita una clave primaria en todas las entidades. No hereda de `EntidadBase` porque no tiene sentido desactivarla, se borra junto con su receta. |
+| Email de usuario y nombre de ingrediente únicos | Así al utilizar  `findByEmail()` y `findByNombre()` no encuentra dos resultados y no puede haber dos cuentas con el mismo email.|
+| `setPublica()` de paquete | Para que nadie fuera pueda saltarse la regla de que solo el chef publica.|
+| Getters públicos | Los utilizan capas como servicios, ConversorDTO, recomendador y tests que están en otros paquetes. Lo que viaja al cliente va siempre por DTO.|
 
 ## Cambios en la base de datos respecto al modelo relacional
 Se mantienen las **7 tablas**, con estas columnas nuevas:
@@ -185,6 +192,8 @@ Se mantienen las **7 tablas**, con estas columnas nuevas:
 -  Incorporación de columna `tipo` en `usuario` para diferenciar los roles (una sola tabla para la jerarquía).
 - Suma de `raciones`, `dificultad` y `publica` en la tabla `receta`.
 - Columna de  `codigo_recuperacion_hash` en la tabla `usuario`, para la recuperación de contraseña.
+- Clave primaria `id` propia en `receta_ingrediente`
+- Restricción de valor único en `usuario.email` e `ingrediente.nombre`.
 
 ## Fuera del alcance del prototipo
 - **Preferencias del usuario y macronutrientes para la IA reservado para la fase comercial**
