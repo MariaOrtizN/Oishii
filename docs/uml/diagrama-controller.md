@@ -4,8 +4,8 @@ Comunicación entre cliente JavaFX y el servidor.
 El paquete se divide en 4:
 - controller.api, Servidor, Controladores REST: reciben las peticiones HTTPS, llaman a los servicios y responden en JSON
 - controller.api.dto, Servidor y cliente, DTO: los datos que viajan por la red
-- contoller.vista, Cliente, Controladores de las pantallas de JavaFX (FXML)
-- contoller.vista.conexion, Cliente, Conexión HTTPS con el servidor y sesión del usuario
+- controller.vista, Cliente, Controladores de las pantallas de JavaFX (FXML)
+- controller.vista.conexion, Cliente, Conexión HTTPS con el servidor y sesión del usuario
 
 Utiliza los servicios de diagrama-service.md, autenticación del diagrama-security.md y las
 entidades de diagrama-model.md
@@ -95,7 +95,7 @@ classDiagram
 
 `RecetaService` y `PlanificadorSemanal` están definidos en el paquete `service`, `AutenticacionService` en `security` y `RecomendadorIAService` en `ai`.
 Los controladores REST llevan la anotación `@RestController`, y `ManejadorErrores`, `@RestControllerAdvice`.
-El parámetro `Usuario usuario` lo dará Spring Security con `@AuthenticationPrincipal` después de que `FiltroToken`compruebe el token.
+El parámetro `Usuario usuario` lo dará Spring Security con `@AuthenticationPrincipal` después de que `FiltroToken` compruebe el token.
 
 ## 2. Datos que viajan por la red (`controller.api.dto`)
 
@@ -338,7 +338,7 @@ classDiagram
     PlanificadorVistaController ..> ClienteServidor : usa
 ```
 
-Todas las pantallas usan también `NavegadorVistas` para cambiar de pantalla. `ConfiguracionCliente` está en el paquete `config` de latarea #10.
+Todas las pantallas usan también `NavegadorVistas` para cambiar de pantalla. `ConfiguracionCliente` está en el paquete `config` de la tarea  #10.
 
 ## Rutas de la API
 
