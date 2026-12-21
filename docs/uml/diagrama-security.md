@@ -4,7 +4,7 @@ Para proteger la aplicación, guardaremos las contraseñas cifradas con Argon2id
 (contraseña + código temporal de 6 dígitos). Además las sesiones se cierran automáticamente después de 2 horas de inactividad y el usuario puede recuperar la contraseña con un código de recuperación de un solo uso.
 Utiliza las entidades definidas en diagrama-model.md y los repositorios de diagrama-repository.md.
 
-**Leyenda de visibilidad:** `+` público · `-` privado.
+**Leyenda de visibilidad:** `+` público · `-` privado. `#` protegido.
 
 **Leyenda de relaciones:** triángulo continuo = herencia (`extends`) ·
 triángulo discontinuo = implementa una interfaz (`implements`) ·
@@ -80,26 +80,24 @@ classDiagram
         +cerrarSesion(String token) void
     }
 
-    class InterceptorSesion {
+    class FiltroToken {
         -GestorSesion gestorSesion
-        +preHandle(HttpServletRequest peticion, HttpServletResponse respuesta, Object controlador) boolean
+        #doFilterInternal(HttpServletRequest peticion, HttpServletResponse respuesta, FilterChain cadena) void
     }
 
-    class ConfiguracionWeb {
-        -InterceptorSesion interceptorSesion
-        +addInterceptors(InterceptorRegistry registro) void
+    class ConfiguracionSeguridad {
+        -FiltroToken filtroToekn
+        +cadenaDeFiltros(HttpSecurity http) SecurityFilterChain
     }
 
     class AutenticacionException {
         +AutenticacionException(String mensaje)
     }
 
-    class HandlerInterceptor {
-        <<interface>>
+    class OncePerRequestFilter {
+        <<abstract>>
     }
-    class WebMvcConfigurer {
-        <<interface>>
-    }
+ 
     class RuntimeException
     class Usuario
     class UsuarioRepository {
@@ -107,8 +105,8 @@ classDiagram
     }
     class ConfiguracionApp
 
-    HandlerInterceptor <|.. InterceptorSesion : implementa
-    WebMvcConfigurer <|.. ConfiguracionWeb : implementa
+    
+    OncePerRequestFilter <|.. FiltroToken
     RuntimeException <|-- AutenticacionException
 
     GestorSesion "1" *-- "*" Sesion : sesiones
@@ -121,21 +119,21 @@ classDiagram
     AutenticacionService ..> GestorSesion : usa
     AutenticacionService ..> DatosRegistro : crea
     AutenticacionService ..> AutenticacionException : lanza
-    InterceptorSesion ..> GestorSesion : usa
-    ConfiguracionWeb ..> InterceptorSesion : registra
+    FiltroToken ..> GestorSesion : usa
+    ConfiguracioSeguridad ..> FiltroToken : registra
     GestorSesion ..> ConfiguracionApp : lee los tiempos de sesión
 ```
 
 `Usuario` está definida en el paquete `model`, `UsuarioRepository` en `repository` y
 `ConfiguracionApp` en `config`. `HandlerInterceptor` y `WebMvcConfigurer` son
 interfaces de Spring.
-
+`ConfiguracionSeguridad` lleva anotaciones `@Configuration` y `@EnableWebSecurity`.
 ## Flujo de inicio de sesión
 
 1. **Registro:** Al llamar `registrar()` el sistema guarda la contraseña cifrada con Argon2id, genera el secreto TOTP y un código de recuperación. Devuelve `DatosRegistro` con el código QR (para vincularlo con la app de autenticación) y el código de recuperación. Por seguridad, ambos se muestran una sola vez, en ese momento.
 2. **Paso 1 – contraseña:** El método `iniciarSesion()` valida el email y la contraseña. Si son correctos, crea una sesión **pendiente** y devuelve su token.
 3. **Paso 2 – código:** Con `verificarCodigo()` se comprueba el código temporal de 6 dígitos. Si es correcto, la sesión pasa a **verificada**. Si se fallan 3 intentos o si pasan 5 minutos, la sesión pendiente se descarta y hay que volver al paso 1.
-4. **Cada petición:**  `InterceptorSesion` revisa que el token corresponde a una sesión verificada y activa, renueva el tiempo de su última actividad. Las rutas de registro, inicio de sesión, verificación del código y recuperación de contraseña no se protegen.
+4. **Cada petición:**  `FiltroToken` revisa que el token corresponde a una sesión verificada y activa, renueva el tiempo de su última actividad y le indica a Spring Security quién es el usuario. Las rutas de registro, inicio de sesión, verificación del código y recuperación de contraseña son públicas, el resto necesitan sesión, definido en `ConfiguracionSeguridad`.
 5. **Caducidad:** tras 2 horas sin actividad, la sesión deja de ser válida y hay que volver a iniciar sesión.
 
 
@@ -170,9 +168,11 @@ interfaces de Spring.
 | `eliminarSesionesCaducadas()` | Se ejecuta periódicamente (`@Scheduled`) para liberar memoria |
 |  Almacenamiento de sesiones en memoria | Es la opción más práctica para el prototipo: si el servidor se reinicia, es suficiente volver a iniciar sesión |
 | `AutenticacionService` en este paquete | Agrupación de toda la lógica de acceso; así todo lo relacionado con la seguridad queda junto |
-| `InterceptorSesion` (Spring MVC) en lugar de Spring Security | Protege todas las peticiones sin añadir dependencias al `pom.xml` y es más sencillo de programar. Pendiente de confirmar por el equipo (ver abajo) |
-| `ConfiguracionWeb` | Registra el interceptor en Spring y define qué rutas quedan abiertas al público: registro, inicio de sesión, verificación de código y recuperación de contraseña. |
-|  `Usuario` en la petición | El interceptor adjunta el usuario autenticado a la request para que los controladores y servicios puedan validar permisos fácilmente. |
+|Spring Security | Es el estándar actual en proyectos Spring Boot. Se añade la dependencia `spring-boot-starter-security` al `pom.xml` |
+| `FiltroToken` hereda de `OncePerRequestFilter`| Comprobación del token en cada petición con `GestorSesion`. Spring Security protege las rutas pero el inicio de sesión en dos pasos sigue siendo nuestro. |
+| `ConfiguracionSeguridad`| Define las rutas públicas (registro, inicio de sesión, verificación del código y recuperación de contraseña) y que todas las demás necesitan sesión.|
+| Sin Sesiones HTTP ni protección CSRF | `GestorSesion` se encarga de gestionar las sesiones con el token en la cabecera, no en cookies. De esta forma no hace falta las sesiones de HTTP de Spring ni la protección CSRF que es para el ataque con cookies.|
+| Respuesta 401 si la sesión no es correcta | El cliente de esta forma sabe que la sesión ha caducado y regresa a la pantalla de inicio de sesión. Los controladores reciben al usuario con `@AuthenticationPrincipal`.|
 | `AutenticacionException` | Mensaje claro cuando falla el acceso. Nunca indica si el error está en el email, contraseña o código, para no dar pistas |
 | Registro en los logs | Los inicios de sesión, fallos, recuperaciones y cierres se anotan en los logs, sin escribir nunca contraseñas, códigos, secretos ni tokens |
 | Comunicación cifrada por HTTPS | Se configura en el servidor con el certificado indicado en `config.properties`, no en una clase |
@@ -180,6 +180,5 @@ interfaces de Spring.
 ## Fuera del alcance del prototipo
 - **Pérdida de dispositivo**: el código de recuperación permite cambiar la contraseña, pero el segundo paso sigue necesitando el código de 6 dígitos. Restablecer el segundo factor queda para la fase comercial.
 
-## Pendiente de confirmar
-- **Spring Security frente a interceptor de Spring MVC:** He propuesto el interceptor ; si preferís Spring Security ( lo que comentamos en el punto 3h), 
-haré un par de modificaciones ( añadir la dependencia y adaptar este diseño.) pero creo que será más sencillo para programar con el interceptor propio.
+## Decisiones del equipo
+- **Spring Security frente a interceptor de Spring MVC:** Al principio se propuso un interceptor de Spring MVC pero en equipo se decidió optar por Spring Security al ser más actual. Este diagrama se adaptó eliminando `InterceptorSesion` y `ConfiguracionWeb` en pro de  `FiltroToken` y `ConfiguracionSeguridad`.
