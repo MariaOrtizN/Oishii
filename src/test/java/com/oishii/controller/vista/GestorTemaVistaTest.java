@@ -9,6 +9,10 @@ import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+/**
+ *Pruebas de validación de configuración extenra.
+ */
+
 class GestorTemaVistaTest {
 
     @AfterEach
