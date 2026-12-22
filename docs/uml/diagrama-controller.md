@@ -4,8 +4,8 @@ Comunicación entre cliente JavaFX y el servidor.
 El paquete se divide en 4:
 - controller.api, Servidor, Controladores REST: reciben las peticiones HTTPS, llaman a los servicios y responden en JSON
 - controller.api.dto, Servidor y cliente, DTO: los datos que viajan por la red
-- contoller.vista, Cliente, Controladores de las pantallas de JavaFX (FXML)
-- contoller.vista.conexion, Cliente, Conexión HTTPS con el servidor y sesión del usuario
+- controller.vista, Cliente, Controladores de las pantallas de JavaFX (FXML)
+- controller.vista.conexion, Cliente, Conexión HTTPS con el servidor y sesión del usuario
 
 Utiliza los servicios de diagrama-service.md, autenticación del diagrama-security.md y las
 entidades de diagrama-model.md
@@ -95,7 +95,7 @@ classDiagram
 
 `RecetaService` y `PlanificadorSemanal` están definidos en el paquete `service`, `AutenticacionService` en `security` y `RecomendadorIAService` en `ai`.
 Los controladores REST llevan la anotación `@RestController`, y `ManejadorErrores`, `@RestControllerAdvice`.
-El parámetro `Usuario usuario` lo añade `InterceptorSesion` a la petición después de comprobar el token.
+El parámetro `Usuario usuario` lo dará Spring Security con `@AuthenticationPrincipal` después de que `FiltroToken` compruebe el token.
 
 ## 2. Datos que viajan por la red (`controller.api.dto`)
 
@@ -338,7 +338,7 @@ classDiagram
     PlanificadorVistaController ..> ClienteServidor : usa
 ```
 
-Todas las pantallas usan también `NavegadorVistas` para cambiar de pantalla. `ConfiguracionCliente` está en el paquete `config` de latarea #10.
+Todas las pantallas usan también `NavegadorVistas` para cambiar de pantalla. `ConfiguracionCliente` está en el paquete `config` de la tarea  #10.
 
 ## Rutas de la API
 
@@ -370,7 +370,7 @@ el cliente envía su token en la cabecera `Authorization: Bearer <token>`.
 | POST | `/recomendaciones` | Sí | Pedir recetas a partir de los ingredientes que tienes |
 
 Nota sobre `/auth/verificar`: cuando el usuario llega al paso 2 ya tiene un token pero su sesión todavía
-está pendiente y el interceptor solo deja pasar sesiones verificadas. Por eso esta ruta no pasa por el interceptor. 
+está pendiente y `FiltroToken` solo acepta sesiones verificadas. Por eso esta ruta es pública en `ConfiguracionSeguridad`. 
 Será `AutenticacionService` quien comprueba el token y el código (mismo límite de 3 intentos y 5 minutos).
 
 ## Flujo de una petición
@@ -379,7 +379,7 @@ Por ejemplo, cuando el usuario escribe "tomate" y pulsa **Buscar**:
 
 1. La pantalla le pide la búsqueda a `ClienteServidor` que la envía al servidor por HTTPS junto con el token.
    Lo hace en segundo plano de esta forma la ventana no se queda congelada mientras espera la respuesta.
-2. En el servidor `InterceptorSesion` comprueba que el token es válido y añade el usuario a la petición.
+2. En el servidor `FiltroToken` comprueba que el token es válido y le indica a Spring Security quién es el usuario. Si no es válido, el servidor responde con un 401.
 3. `RecetaRestController` revisa que los datos estén bien. También le pide las recetas a `RecetaService` y las convierte en DTO.
 4. Si algo falla (por ejemplo: la receta no existe o no es del usuario) `ManejadorErrores` responde con el error
    y un mensaje claro.
