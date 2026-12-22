@@ -16,8 +16,9 @@ import org.testfx.framework.junit5.Start;
 import static org.junit.jupiter.api.Assertions.*;
 
 /**
- *Pruebas de validación de configuración extenra.
+ * Pruebas de interfaz para el controlador de inicio de sesión
  */
+
 
 @ExtendWith(ApplicationExtension.class)
 class LoginVistaControllerTest {

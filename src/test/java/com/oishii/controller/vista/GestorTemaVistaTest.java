@@ -10,15 +10,16 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
 /**
- *Pruebas de validación de configuración extenra.
+ * Pruebas del cambio de tema claro/oscuro
  */
+
 
 class GestorTemaVistaTest {
 
     @AfterEach
     void restaurarTemaPorDefecto() {
         while (GestorTemaVista.isModoOscuroActivo()) {
-            GestorTemaVista.alternarTema((Pane) null);
+            GestorTemaVista.alternarTema((Parent) null);
         }
     }
 
