@@ -66,21 +66,21 @@ public class RecetaIngrediente {
     /**
      * @return el ingrediente de la línea
      */
-    Ingrediente getIngrediente() {
+    public Ingrediente getIngrediente() {
         return ingrediente;
     }
 
     /**
      * @return la cantidad del ingrediente
      */
-    double getCantidad() {
+    public double getCantidad() {
         return cantidad;
     }
 
     /**
      * @return la unidad de medida
      */
-    String getUnidad() {
+    public String getUnidad() {
         return unidad;
     }
 }

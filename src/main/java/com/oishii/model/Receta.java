@@ -203,7 +203,7 @@ public class Receta extends EntidadBase implements Exportable {
     /**
      * @return el título de la receta
      */
-    String getTitulo() {
+    public String getTitulo() {
         return titulo;
     }
 

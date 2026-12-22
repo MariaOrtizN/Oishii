@@ -40,7 +40,7 @@ public class Ingrediente extends EntidadBase {
     /**
      * @return el nombre del ingrediente
      */
-    String getNombre() {
+    public String getNombre() {
         return nombre;
     }
 }

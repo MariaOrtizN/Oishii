@@ -63,21 +63,21 @@ public class Planificacion extends EntidadBase {
     /**
      * @return el día de la comida
      */
-    LocalDate getFecha() {
+    public LocalDate getFecha() {
         return fecha;
     }
 
     /**
      * @return el momento del día
      */
-    TipoComida getComida() {
+    public TipoComida getComida() {
         return comida;
     }
 
     /**
      * @return la receta planificada
      */
-    Receta getReceta() {
+    public Receta getReceta() {
         return receta;
     }
 }
