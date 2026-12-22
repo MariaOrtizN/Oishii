@@ -117,17 +117,51 @@ public class Receta extends EntidadBase implements Exportable {
         this.autor = autor;
     }
 
+    /**
+     * Añade una línea de ingrediente a la receta.
+     *
+     * @param i ingrediente que se añade
+     * @param cantidad cantidad del ingrediente
+     * @param unidad unidad de medida (por ejemplo, "g" o "ml")
+     */
     public void agregarIngrediente(Ingrediente i, double cantidad, String unidad) {
-        
+        this.ingredientes.add(new RecetaIngrediente(this, i, cantidad, unidad));
     }
 
+    /**
+     * Recalcula las cantidades para otro número de comensales con una regla de
+     * tres sobre las raciones. No modifica la receta: devuelve líneas nuevas.
+     *
+     * @param comensales número de comensales
+     * @return las líneas de ingredientes con las cantidades ajustadas
+     * @throws IllegalArgumentException si los comensales o las raciones no son
+     *         mayores que 0
+     */
     public List<RecetaIngrediente> ajustarCantidades(int comensales) {
-        
-        return null;
+        if (comensales <= 0 || raciones <= 0) {
+            throw new IllegalArgumentException("Comensales y raciones deben ser mayores que 0");
+        }
+        double factor = (double) comensales / raciones;
+
+        List<RecetaIngrediente> ajustadas = new ArrayList<>();
+        for (RecetaIngrediente linea : ingredientes) {
+            ajustadas.add(new RecetaIngrediente(this, linea.getIngrediente(), linea.getCantidad() * factor, linea.getUnidad()));
+        }
+        return ajustadas;
     }
 
+    /**
+     * Indica si la receta lleva tiempo sin prepararse. Se cuenta desde la última
+     * preparación o, si nunca se ha preparado, desde su creación.
+     *
+     * @param dias días que deben haberse superado para considerarla olvidada
+     * @return {@code true} si han pasado más de {@code dias} días
+     */
     public boolean esOlvidada(int dias) {
-        return false;
+        if(ultimaPreparacion == null){
+            return fechaCreacion.toLocalDate().isBefore(LocalDate.now().minusDays(dias));
+        }
+        return ultimaPreparacion.isBefore(LocalDate.now().minusDays(dias));
     }
 
 
