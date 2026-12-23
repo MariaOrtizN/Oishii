@@ -7,6 +7,7 @@ import jakarta.persistence.Id;
 import jakarta.persistence.MappedSuperclass;
 import java.time.LocalDateTime;
 import org.hibernate.Hibernate;
+import org.hibernate.annotations.CreationTimestamp;
 
 /**
  * Superclase abstracta de las entidades persistentes de Oishii.
@@ -24,13 +25,14 @@ public abstract class EntidadBase {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     protected Long id;
 
-    /** Momento en que se creó el registro. */
+    /** Momento en que se creó el registro. Hibernate lo rellena al guardarlo. */
+    @CreationTimestamp
     @Column(name = "fecha_creacion", nullable = false, updatable = false)
     protected LocalDateTime fechaCreacion;
 
     /** Borrado lógico: {@code false} significa que el registro está desactivado. */
     @Column(nullable = false)
-    protected boolean activo;
+    protected boolean activo = true;
 
     /**
      * El nombre {@code isActivo()} lo necesita Spring Data para
