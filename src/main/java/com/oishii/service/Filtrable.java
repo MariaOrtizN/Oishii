@@ -1,17 +1,14 @@
 package com.oishii.service;
 
+import com.oishii.model.Etiqueta;
 import java.util.List;
 
 /**
  * Contrato para servicios que aplican filtros encadenables sobre colecciones.
  *
- * <p>TODO: fijar el tipo de alérgeno a {@code Etiqueta} cuando entre el paquete
- * definitivo del modelo.</p>
- *
  * @param <T> tipo de elemento a filtrar
- * @param <E> tipo que representa el criterio de alérgeno
  */
-public interface Filtrable<T, E> {
+public interface Filtrable<T> {
 
     /**
      * Filtra los elementos según los ingredientes indicados.
@@ -26,8 +23,8 @@ public interface Filtrable<T, E> {
      * Excluye de la lista los elementos asociados a los alérgenos indicados.
      *
      * @param elementos lista base a filtrar
-     * @param alergenos elementos o etiquetas de alérgeno a excluir
+     * @param alergenos etiquetas de alérgeno a excluir
      * @return lista resultante tras excluir alérgenos
      */
-    List<T> excluirAlergenos(List<T> elementos, List<E> alergenos);
+    List<T> excluirAlergenos(List<T> elementos, List<Etiqueta> alergenos);
 }
