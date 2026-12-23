@@ -83,4 +83,18 @@ public class RecetaIngrediente {
     public String getUnidad() {
         return unidad;
     }
+
+    /**
+     * @return el identificador de la línea
+     */
+    public Long getId() {
+        return id;
+    }
+
+    /**
+     * @return la receta de la línea
+     */
+    public Receta getReceta() {
+        return receta;
+    }
 }

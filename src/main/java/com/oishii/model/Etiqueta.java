@@ -40,4 +40,18 @@ public class Etiqueta extends EntidadBase {
         this.nombre = nombre;
         this.tipo = tipo;
     }
+
+    /**
+     * @return el nombre
+     */
+    public String getNombre() {
+        return nombre;
+    }
+
+    /**
+     * @return la clase de etiqueta
+     */
+    public TipoEtiqueta getTipo() {
+        return tipo;
+    }
 }

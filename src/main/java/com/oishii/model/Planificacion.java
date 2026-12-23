@@ -80,4 +80,11 @@ public class Planificacion extends EntidadBase {
     public Receta getReceta() {
         return receta;
     }
+
+    /**
+     * @return el usuario
+     */
+    public Usuario getUsuario() {
+        return usuario;
+    }
 }

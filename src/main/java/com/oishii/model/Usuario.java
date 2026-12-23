@@ -95,4 +95,39 @@ public abstract class Usuario extends EntidadBase {
         return getClass().getSimpleName() + "{id=" + id
                 + ", nombre=" + nombre + ", email=" + email + "}";
     }
+
+    /**
+     * @return el nombre
+     */
+    public String getNombre() {
+        return nombre;
+    }
+
+    /**
+     * @return el correo electrónico
+     */
+    public String getEmail() {
+        return email;
+    }
+
+    /**
+     * @return el hash de la contraseña
+     */
+    public String getContrasenaHash() {
+        return contrasenaHash;
+    }
+
+    /**
+     * @return el secreto TOTP
+     */
+    public String getSecretoTotp() {
+        return secretoTotp;
+    }
+
+    /**
+     * @return el hash del código de recuperación
+     */
+    public String getCodigoRecuperacionHash() {
+        return codigoRecuperacionHash;
+    }
 }

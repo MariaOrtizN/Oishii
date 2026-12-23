@@ -224,4 +224,88 @@ public class Receta extends EntidadBase implements Exportable {
     public String toString() {
         return "Receta{id=" + id + ", titulo=" + titulo + "}";
     }
+
+    /**
+     * @return la descripción
+     */
+    public String getDescripcion() {
+        return descripcion;
+    }
+
+    /**
+     * @return los pasos
+     */
+    public String getPasos() {
+        return pasos;
+    }
+
+    /**
+     * @return el tiempo en minutos
+     */
+    public int getTiempoMin() {
+        return tiempoMin;
+    }
+
+    /**
+     * @return las raciones
+     */
+    public int getRaciones() {
+        return raciones;
+    }
+
+    /**
+     * @return las calorías por ración
+     */
+    public int getCalorias() {
+        return calorias;
+    }
+
+    /**
+     * @return la dificultad
+     */
+    public Dificultad getDificultad() {
+        return dificultad;
+    }
+
+    /**
+     * @return la imagen
+     */
+    public byte[] getImagen() {
+        return imagen;
+    }
+
+    /**
+     * @return {@code true} si la receta es pública
+     */
+    public boolean isPublica() {
+        return publica;
+    }
+
+    /**
+     * @return la última vez que se preparó
+     */
+    public LocalDate getUltimaPreparacion() {
+        return ultimaPreparacion;
+    }
+
+    /**
+     * @return el autor
+     */
+    public Usuario getAutor() {
+        return autor;
+    }
+
+    /**
+     * @return las líneas de ingredientes
+     */
+    public List<RecetaIngrediente> getIngredientes() {
+        return ingredientes;
+    }
+
+    /**
+     * @return las etiquetas
+     */
+    public Set<Etiqueta> getEtiquetas() {
+        return etiquetas;
+    }
 }

@@ -67,4 +67,25 @@ public class MenuSemanal implements Exportable {
         }
         escritor.flush();
     }
+
+    /**
+     * @return el usuario
+     */
+    public Usuario getUsuario() {
+        return usuario;
+    }
+
+    /**
+     * @return el primer día de la semana
+     */
+    public LocalDate getInicioSemana() {
+        return inicioSemana;
+    }
+
+    /**
+     * @return las comidas planificadas
+     */
+    public List<Planificacion> getComidas() {
+        return comidas;
+    }
 }

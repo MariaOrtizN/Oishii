@@ -78,4 +78,18 @@ public abstract class EntidadBase {
     public final int hashCode() {
         return Hibernate.getClass(this).hashCode();
     }
+
+    /**
+     * @return el identificador, o {@code null} si no se ha guardado
+     */
+    public Long getId() {
+        return id;
+    }
+
+    /**
+     * @return la fecha de creación
+     */
+    public LocalDateTime getFechaCreacion() {
+        return fechaCreacion;
+    }
 }

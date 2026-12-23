@@ -43,4 +43,11 @@ public class Ingrediente extends EntidadBase {
     public String getNombre() {
         return nombre;
     }
+
+    /**
+     * @return la categoría
+     */
+    public String getCategoria() {
+        return categoria;
+    }
 }
