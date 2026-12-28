@@ -52,7 +52,7 @@
                                visible="false" managed="false" wrapText="true"/>
 
                         <Button fx:id="botonIniciarSesion" text="Iniciar sesión"
-                                onAction="#iniciarSesion" maxWidth="Infinity"/>
+                                onAction="#iniciarSesion" defaultButton="true" maxWidth="Infinity"/>
 
                         <HBox spacing="10.0">
                             <children>
