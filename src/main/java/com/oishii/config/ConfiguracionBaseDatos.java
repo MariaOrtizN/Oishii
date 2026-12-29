@@ -1,15 +1,19 @@
 package com.oishii.config;
 
+import com.zaxxer.hikari.HikariDataSource;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.Properties;
 import javax.sql.DataSource;
 import org.springframework.boot.jdbc.DataSourceBuilder;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.sqlite.mc.SQLiteMCSqlCipherConfig;
+
 
 /**
- * Conexión a la base de datos SQLite con la ruta de configuración externa.
+ * Conexión a la base de datos SQLite cifrada con SQLCipher,con la ruta y la clave de configuración externa.
  */
 @Configuration
 public class ConfiguracionBaseDatos {
@@ -25,11 +29,24 @@ public class ConfiguracionBaseDatos {
     public DataSource dataSource(ConfiguracionApp configuracion) throws IOException{
         Path ruta = configuracion.getRutaBaseDatos().toAbsolutePath();
         Files.createDirectories(ruta.getParent());
-        /*Pendiente Natalia: activar cifrado con SQLCipher con 
-        configuracion.getClaveBaseDatos() */
-        return DataSourceBuilder.create()
+        
+        /*La clave va en las  propiedades de la conexión, no en la URL,
+        para que no aparezca en los logs ni en los mensajes de error.
+        */
+        
+        Properties cifrado = SQLiteMCSqlCipherConfig.getV4Defaults()
+                .withKey(configuracion.getClaveBaseDatos())
+                .build()
+                .toProperties();
+        
+        HikariDataSource dataSource = DataSourceBuilder.create()
+                .type(HikariDataSource.class)
                 .driverClassName("org.sqlite.JDBC")
                 .url("jdbc:sqlite:" + ruta)
                 .build();
+        
+        dataSource.setDataSourceProperties(cifrado);
+        return dataSource;
+        
     }
 }

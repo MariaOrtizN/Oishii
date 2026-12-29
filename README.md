@@ -69,7 +69,7 @@ Aplicación cliente-servidor:
 
   ## Estado del proyecto
   - [X] Repositorio, plantillas y flujo de trabajo
-  - [ ] Diagrama de clases UML
+  - [X] Diagrama de clases UML
   - [ ] Modelo de datos y seguridad (MFA)
   - [ ] Interfaz JavaFX
   - [ ] Recomendador con IA
