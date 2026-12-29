@@ -9,7 +9,7 @@ import java.util.Map;
 import java.util.Objects;
 
 /**
- * Servicio auxiliar para el epígrafe 5.1.g: opera sobre colecciones
+ * Servicio auxiliar: opera sobre colecciones
  * polimórficas de {@link Usuario} y elementos exportables sin acoplarse a
  * implementaciones concretas ni a rutas de disco del servidor.
  */
@@ -71,9 +71,4 @@ public class InformePolimorficoService {
         }
         salida.write(sb.toString().getBytes(java.nio.charset.StandardCharsets.UTF_8));
     }
-
-    // TODO tras mergear PR #27:
-    // - Añadir sobrecarga/método para colecciones polimórficas Exportable cuando
-    //   se confirme el paquete y la firma final exportar(OutputStream).
-    // - Sustituir String accion por el enum de acciones cuando se abra/cierre la issue aparte.
 }
