@@ -6,6 +6,7 @@ import javafx.scene.control.Label;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.AnchorPane;
+import com.oishii.controller.vista.conexion.NavegadorVistas;
 
 /**
  * Controlador de la vista de inicio de sesión ({@code login.fxml}).
@@ -52,7 +53,7 @@ public class LoginVistaController {
         }
 
         ocultarMensaje();
-        // Pendiente de conectar con el servicio de autenticación / MFA
+        NavegadorVistas.getInstancia().mostrar("verificacion");
     }
 
     @FXML
